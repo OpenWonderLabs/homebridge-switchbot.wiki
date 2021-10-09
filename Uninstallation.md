@@ -1,0 +1,1 @@
+Use the 'Uninstall' option in the Homebridge UI to remove the plugin.
