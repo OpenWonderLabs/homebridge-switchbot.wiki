@@ -1,4 +1,174 @@
+# Work In Progress
+
 ### Manual Install
+
+```
+npm install -g --unsafe-perm @switchbot/homebridge-switchbot
+```
+
+### Breakdown of each Config option:
+`Name`: defaults `SwitchBot`, what will show up in the log to identify the plugin, and is not an option in the Plugin Config UI
+
+`credentials`: object that holds `openToken`
+* `openToken`: input your `openToken` you get from the SwitchBot App.
+
+`options`: object that holds all optional settings
+* `devices`: array that holds config for each different device setting that is set.
+  * ##### Breakdown of each device config option:
+    * `deviceId`: this can be found either on the Devices Tab of the Plugin Config UI for each Device, or in the SwitchBot app under each device info.
+      * this is used for matching up the device config with the device found through the OpenAPI
+      * if doing Bluetooth Low Enegery (BLE) only, then this will be used to scan for the device over BLE Connection
+    * `configDeviceName`: this is only used and required when doing Bluetooth Low Enegery (BLE) connection only
+      * this is the name of the device
+    * `hide_device`: this is used to hide devices from the Home App (HomeKit)
+      * this is the name of the device
+    * `configDeviceType`: this is used only for Plugin Config UI
+    * `ble`: this is used for BLE Connection
+      * if doing Bluetooth Low Enegery (BLE) only, then this will be used and required to enable BLE Connection
+    * `bot`: Object that holds Bot device config options
+        * `mode`: either `press` or `switch` this sets the Mode to Send to OpenAPI/BLE that Bot is using
+        * `deviceType`: either `outlet` or `switch` this always you to change how you want the device to be displayed in Home App (HomeKit)
+    * `curtain`: Object that holds Curtain device config options
+        * `disable_group`: a
+        * `hide_lightsensor`: a
+        * `set_minlux`: a
+        * `set_maxlux`: a
+        * `refreshRate`: a
+        * `set_minStep`: a
+        * `set_min`: a
+        * `set_max`: a
+
+### Sample Configuration
+```
+{
+    "name": "SwitchBot",
+    "credentials": {
+        "openToken": "1a234b567cd89e0fg1234hijk5678l9m0123n456o7p8901p234qr567s8tu9v0w1xyz2345f6a7b89b0fc123d45e6fg78h",
+        "notice": "Keep your token a secret!"
+    },
+    "options": {
+        "devices": [
+            {
+                "deviceId": "AB123C4DE56F",
+                "configDeviceName": "Bot",
+                "hide_device": false,
+                "configDeviceType": "Bot",
+                "ble": true,
+                "bot": {
+                    "mode": "press",
+                    "deviceType": "outlet"
+                }
+            },
+            {
+                "deviceId": "AB123C4DE56F",
+                "configDeviceName": "C",
+                "hide_device": true
+            },
+            {
+                "deviceId": "AB123C4DE56F",
+                "configDeviceName": "Curtain",
+                "configDeviceType": "Curtain",
+                "ble": true,
+                "curtain": {
+                    "disable_group": true,
+                    "hide_lightsensor": false,
+                    "set_minlux": 1,
+                    "set_maxlux": 6001,
+                    "refreshRate": 5,
+                    "set_minStep": 20,
+                    "set_min": 5,
+                    "set_max": 95
+                }
+            },
+            {
+                "deviceId": "AB123C4DE56F",
+                "configDeviceType": "Plug"
+            },
+            {
+                "deviceId": "AB123C4DE56F",
+                "configDeviceType": "Meter",
+                "meter": {
+                    "hide_temperature": true,
+                    "hide_humidity": true
+                }
+            },
+            {
+                "deviceId": "AB123C4DE56F",
+                "configDeviceType": "Motion Sensor"
+            },
+            {
+                "deviceId": "AB123C4DE56F",
+                "configDeviceType": "Contact Sensor",
+                "contact": {
+                    "hide_lightsensor": true,
+                    "hide_motionsensor": true
+                }
+            },
+            {
+                "deviceId": "AB123C4DE56F",
+                "configDeviceType": "Color Bulb",
+                "colorbulb": {
+                    "set_minStep": 20
+                }
+            },
+            {
+                "deviceId": "AB123C4DE56F",
+                "configDeviceType": "Humidifier",
+                "humidifier": {
+                    "hide_temperature": true,
+                    "set_minStep": 20
+                }
+            },
+            {
+                "deviceId": "AB123C4DE56F",
+                "configDeviceType": "Smart Fan"
+            }
+        ],
+        "irdevices": [
+            {
+                "deviceId": "AB123C4DE56F",
+                "hide_device": true
+            },
+            {
+                "deviceId": "AB123C4DE56F",
+                "configRemoteType": "Air Conditioner",
+                "irair": {
+                    "hide_automode": true
+                }
+            },
+            {
+                "deviceId": "AB123C4DE56F",
+                "configRemoteType": "TV",
+                "irtv": {
+                    "disable_power": true
+                }
+            },
+            {
+                "deviceId": "AB123C4DE56F",
+                "configRemoteType": "DIY Fan",
+                "irfan": {
+                    "swing_mode": true,
+                    "rotation_speed": true
+                }
+            },
+            {
+                "deviceId": "AB123C4DE56F",
+                "configRemoteType": "Others",
+                "other": {
+                    "deviceType": "Fan",
+                    "commandOn": "On"
+                }
+            }
+        ],
+        "refreshRate": 30,
+        "pushRate": 2,
+        "debug": "device"
+    },
+    "platform": "SwitchBot"
+}
+```
+
+### Manual Install Before Version 1.0.0
 
 ```
 npm install -g --unsafe-perm @switchbot/homebridge-switchbot
@@ -8,7 +178,7 @@ npm install -g --unsafe-perm @switchbot/homebridge-switchbot
 {
     "name": "SwitchBot",
     "credentials": {
-        "openToken": "7b485f740bf85f2ca3453fadb0491c0b6329b553a3c9326e580df533b5ca8a3e8cda0585f1c7e96b6fe623c60e0ba21f",
+        "openToken": "1a234b567cd89e0fg1234hijk5678l9m0123n456o7p8901p234qr567s8tu9v0w1xyz2345f6a7b89b0fc123d45e6fg78h",
         "notice": "Keep your token a secret!"
     },
     "options": {
