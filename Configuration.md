@@ -6,6 +6,8 @@
 npm install -g --unsafe-perm @switchbot/homebridge-switchbot
 ```
 
+<a><img src="https://user-images.githubusercontent.com/9875439/145664169-738c7b24-3cca-49fd-961a-5921891755f9.png" width="500px"></a>
+
 ### Breakdown of each Config option:
 `Name`: defaults `SwitchBot`, what will show up in the log to identify the plugin, and is not an option in the Plugin Config UI
 
@@ -27,29 +29,29 @@ npm install -g --unsafe-perm @switchbot/homebridge-switchbot
       * if doing Bluetooth Low Enegery (BLE) only, then this will be used and required to enable BLE Connection
     * `bot`: Object that holds Bot device config options
         * `mode`: either `press` or `switch` this sets the Mode to Send to OpenAPI/BLE that Bot is using
-        * `deviceType`: either `outlet` or `switch` this always you to change how you want the device to be displayed in Home App (HomeKit)
+        * `deviceType`: either `outlet` or `switch` this always you to change how you want the device to be displayed in the Home App (HomeKit)
     * `curtain`: Object that holds Curtain device config options
-        * `disable_group`: a
-        * `hide_lightsensor`: a
-        * `set_minlux`: a
-        * `set_maxlux`: a
-        * `refreshRate`: a
-        * `set_minStep`: a
-        * `set_min`: a
-        * `set_max`: a
+        * `disable_group`: will disable the automatic grouping of curtains
+        * `hide_lightsensor`: allows you to hide the light sensor service from displaying in the Home App (HomeKit)
+        * `set_minlux`: sets the min lux value which would match up with `dim`/`level 1`
+        * `set_maxlux`: sets the min lux value which would match up with `bright`/`level 10`
+        * `refreshRate`: sets the curtain refreshRate on how quick the changes are refreshed on.
+        * `set_minStep`: allows you to set the minSteps that you can set. So if set to 20, the curtain can be set to 0, 20, 40, 60, 80, or 100.
+        * `set_min`: sets the level of what the plugin will look at to set the curtain to closed.
+        * `set_max`: sets the level of what the plugin will look at to set the curtain to open.
     * `meter`: Object that holds Meter device config options
-        * `hide_temperature`: a
-        * `hide_humidity`: a
-        * `unit`: a
-    * `contact`: Object that holds Meter device config options
-        * `hide_lightsensor`: a
-        * `hide_motionsensor`: a
-    * `colorbulb`: Object that holds Meter device config options
-        * `set_minStep`: a
-        * `adaptiveLightingShift`: a
-    * `humidifier`: Object that holds Meter device config options
-        * `hide_temperature`: a
-        * `set_minStep`: a
+        * `hide_temperature`: allows you to hide the temperature sensor service from displaying in the Home App (HomeKit)
+        * `hide_humidity`: allows you to hide the humidity sensor service from displaying in the Home App (HomeKit)
+        * `unit`: Convert your Meter's Temperature to Celsius or Fahrenheit
+    * `contact`: Object that holds Contact device config options
+        * `hide_lightsensor`: allows you to hide the light sensor service from displaying in the Home App (HomeKit)
+        * `hide_motionsensor`: allows you to hide the motion sensor service from displaying in the Home App (HomeKit)
+    * `colorbulb`: Object that holds ColorBulb device config options
+        * `set_minStep`: allows you to set the minSteps that you can set. So if set to 20, the ColorBulb's brightness levels can be set to 0, 20, 40, 60, 80, or 100.
+        * `adaptiveLightingShift`: The mired for each Adaptive Lighting update will be increased by this value, making the light appear warmer. Set to -1 to remove Adaptive Lighting feature. Must be -1 or more.
+    * `humidifier`: Object that holds Humidifier device config options
+        * `hide_temperature`: allows you to hide the temperature sensor service from displaying in the Home App (HomeKit)
+        * `set_minStep`: allows you to set the minSteps that you can set. So if set to 20, the humidifier's humidity levels can be set to 0, 20, 40, 60, 80, or 100.
 
 * `irdevices`: array that holds config for each different device setting that is set.
   * ##### Breakdown of each device config option:
@@ -59,20 +61,16 @@ npm install -g --unsafe-perm @switchbot/homebridge-switchbot
       * this is the name of the device
     * `configRemoteType`: this is used only for Plugin Config UI
     * `irair`: Object that holds Bot device config options
-        * `mohide_automodee`: a
-        * `rotation_speed`: a
-        * `swing_mode`: a
-        * `set_minStep`: a
-        * `set_min`: a
-        * `set_max`: a
+        * `hide_automode`: allows you to hide the Auto Mode on Air Conditioner (IR) from displaying in the Home App (HomeKit)
+        * `rotation_speed`: enables Rotation Speed on the Air Conditioner (IR)
+        * `swing_mode`: enables Swing Mode on the Air Conditioner (IR)
+        * `set_minStep`: allows you to set the minSteps that you can set. So if set to 20, the rotation speed levels can be set to 0, 20, 40, 60, 80, or 100.
     * `irtv`: Object that holds TV (IR) device config options
-        * `disable_power`: a
+        * `disable_power`: allows you to disable sending the the 'On' or 'Off' command to the TV
     * `other`: Object that holds Others (IR) device config options
-        * `deviceType`: a
-        * `commandOn`: a
-        * `commandOff`: a
-
-
+        * `deviceType`: allows you to set which deviceType the device will display in the Home App (Required for Other)
+        * `commandOn`: the command that is sent for powering 'On' (Required for Other)
+        * `commandOff`: the command that is sent for powering 'Off' (Required for Other)
 
 ### Sample Configuration
 ```
@@ -199,90 +197,6 @@ npm install -g --unsafe-perm @switchbot/homebridge-switchbot
         "refreshRate": 30,
         "pushRate": 2,
         "debug": "device"
-    },
-    "platform": "SwitchBot"
-}
-```
-
-### Manual Install Before Version 1.0.0
-
-```
-npm install -g --unsafe-perm @switchbot/homebridge-switchbot
-```
-### Sample Configuration
-```
-{
-    "name": "SwitchBot",
-    "credentials": {
-        "openToken": "1a234b567cd89e0fg1234hijk5678l9m0123n456o7p8901p234qr567s8tu9v0w1xyz2345f6a7b89b0fc123d45e6fg78h",
-        "notice": "Keep your token a secret!"
-    },
-    "options": {
-        "refreshRate": 120,
-        "pushRate": 1,
-        "ble": [
-            "AB1C2D3E4F54",
-            "AB1C2D3E4F55",
-            "AB1C2D3E4F56",
-            "AB1C2D3E4F57",
-            "AB1C2D3E4F58",
-            "AB1C2D3E4F59"
-        ],
-        "hide_device": [
-            "AB1C2D3E4F53",
-            "AB1C2D3E4F52",
-            "AB1C2D3E4F51",
-            "AB1C2D3E4F50"
-        ],
-        "bot": {
-            "device_switch": [
-                "AB1C2D3E4F56",
-                "AB1C2D3E4F57"
-            ],
-            "device_press": [
-                "AB1C2D3E4F58",
-                "AB1C2D3E4F59"
-            ],
-            "switch": true
-        },
-        "meter": {
-            "hide_temperature": true,
-            "hide_humidity": true,
-            "unit": 1
-        },
-        "humidifier": {
-            "hide_temperature": true,
-            "set_minStep": 20
-        },
-        "curtain": {
-            "disable_group": true,
-            "refreshRate": 5,
-            "set_minStep": 20,
-            "set_min": 2,
-            "set_max": 98
-        },
-        "bulb": {
-            "set_minStep": 10
-        },
-        "fan": {
-            "swing_mode": [
-                "AB1C2D3E4F55"
-            ],
-            "rotation_speed": [
-                "AB1C2D3E4F54"
-            ],
-            "set_minStep": 1,
-            "set_min": 0,
-            "set_max": 100
-        },
-        "irair": {
-            "hide_automode": true
-        },
-        "other": {
-            "deviceType": "Fan",
-            "commandOn": "On",
-            "commandOff": "Off"
-        }
     },
     "platform": "SwitchBot"
 }
