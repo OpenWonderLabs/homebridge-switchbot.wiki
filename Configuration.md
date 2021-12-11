@@ -201,3 +201,5 @@ npm install -g --unsafe-perm @switchbot/homebridge-switchbot
     "platform": "SwitchBot"
 }
 ```
+
+[Configuration Before v1.0.0](t)
