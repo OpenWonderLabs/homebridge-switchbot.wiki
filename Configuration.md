@@ -202,4 +202,4 @@ npm install -g --unsafe-perm @switchbot/homebridge-switchbot
 }
 ```
 
-[Configuration Before v1.0.0](t)
+[Configuration Before v1.0.0](https://github.com/OpenWonderLabs/homebridge-switchbot/wiki/Configuration-before-v1.0.0)
