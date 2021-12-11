@@ -1,5 +1,3 @@
-# Work In Progress
-
 ### Manual Install
 
 ```
