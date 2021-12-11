@@ -1,8 +1,4 @@
-### Manual Install
-
-```
-npm install -g --unsafe-perm @switchbot/homebridge-switchbot
-```
+### Configuration
 
 <a><img src="https://user-images.githubusercontent.com/9875439/145664169-738c7b24-3cca-49fd-961a-5921891755f9.png" width="500px"></a>
 
