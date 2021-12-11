@@ -37,6 +37,42 @@ npm install -g --unsafe-perm @switchbot/homebridge-switchbot
         * `set_minStep`: a
         * `set_min`: a
         * `set_max`: a
+    * `meter`: Object that holds Meter device config options
+        * `hide_temperature`: a
+        * `hide_humidity`: a
+        * `unit`: a
+    * `contact`: Object that holds Meter device config options
+        * `hide_lightsensor`: a
+        * `hide_motionsensor`: a
+    * `colorbulb`: Object that holds Meter device config options
+        * `set_minStep`: a
+        * `adaptiveLightingShift`: a
+    * `humidifier`: Object that holds Meter device config options
+        * `hide_temperature`: a
+        * `set_minStep`: a
+
+* `irdevices`: array that holds config for each different device setting that is set.
+  * ##### Breakdown of each device config option:
+    * `deviceId`: this can be found either on the Devices Tab of the Plugin Config UI for each Device, or in the SwitchBot app under each device info.
+      * this is used for matching up the device config with the device found through the OpenAPI
+    * `hide_device`: this is used to hide devices from the Home App (HomeKit)
+      * this is the name of the device
+    * `configRemoteType`: this is used only for Plugin Config UI
+    * `irair`: Object that holds Bot device config options
+        * `mohide_automodee`: a
+        * `rotation_speed`: a
+        * `swing_mode`: a
+        * `set_minStep`: a
+        * `set_min`: a
+        * `set_max`: a
+    * `irtv`: Object that holds TV (IR) device config options
+        * `disable_power`: a
+    * `other`: Object that holds Others (IR) device config options
+        * `deviceType`: a
+        * `commandOn`: a
+        * `commandOff`: a
+
+
 
 ### Sample Configuration
 ```
