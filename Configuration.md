@@ -36,7 +36,6 @@
     * `meter`: Object that holds Meter device config options
         * `hide_temperature`: allows you to hide the temperature sensor service from displaying in the Home App (HomeKit)
         * `hide_humidity`: allows you to hide the humidity sensor service from displaying in the Home App (HomeKit)
-        * `unit`: Convert your Meter's Temperature to Celsius or Fahrenheit
     * `contact`: Object that holds Contact device config options
         * `hide_lightsensor`: allows you to hide the light sensor service from displaying in the Home App (HomeKit)
         * `hide_motionsensor`: allows you to hide the motion sensor service from displaying in the Home App (HomeKit)
