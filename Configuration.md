@@ -9,6 +9,7 @@
 * `openToken`: input your `openToken` you get from the SwitchBot App.
 
 `options`: object that holds all optional settings
+* `logging`: this is the logging used for the whole plugin, this will be used for every device unless a specific device override is made.
 * `devices`: array that holds config for each different device setting that is set.
   * ##### Breakdown of each device config option:
     * `deviceId`: this can be found either on the Devices Tab of the Plugin Config UI for each Device, or in the SwitchBot app under each device info.
@@ -19,6 +20,8 @@
     * `hide_device`: this is used to hide devices from the Home App (HomeKit)
       * this is the name of the device
     * `configDeviceType`: this is used only for Plugin Config UI
+    * `refreshRate`: this is the refreshRate used for this specific device based of deviceId
+    * `logging`: this is the logging used for this specific device based of deviceId
     * `ble`: this is used for BLE Connection
       * if doing Bluetooth Low Enegery (BLE) only, then this will be used and required to enable BLE Connection
     * `bot`: Object that holds Bot device config options
@@ -53,6 +56,7 @@
     * `hide_device`: this is used to hide devices from the Home App (HomeKit)
       * this is the name of the device
     * `configRemoteType`: this is used only for Plugin Config UI
+    * `logging`: this is the logging used for this specific device based of deviceId
     * `irair`: Object that holds Bot device config options
         * `hide_automode`: allows you to hide the Auto Mode on Air Conditioner (IR) from displaying in the Home App (HomeKit)
     * `irfan`: Object that holds Bot device config options
