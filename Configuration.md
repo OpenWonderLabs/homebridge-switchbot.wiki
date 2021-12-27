@@ -55,8 +55,9 @@
     * `configRemoteType`: this is used only for Plugin Config UI
     * `irair`: Object that holds Bot device config options
         * `hide_automode`: allows you to hide the Auto Mode on Air Conditioner (IR) from displaying in the Home App (HomeKit)
-        * `rotation_speed`: enables Rotation Speed on the Air Conditioner (IR)
-        * `swing_mode`: enables Swing Mode on the Air Conditioner (IR)
+    * `irfan`: Object that holds Bot device config options
+        * `rotation_speed`: enables Rotation Speed on the Air Fan (IR)
+        * `swing_mode`: enables Swing Mode on the Air Fan (IR)
         * `set_minStep`: allows you to set the minSteps that you can set. So if set to 20, the rotation speed levels can be set to 0, 20, 40, 60, 80, or 100.
     * `irtv`: Object that holds TV (IR) device config options
         * `disable_power`: allows you to disable sending the the 'On' or 'Off' command to the TV
