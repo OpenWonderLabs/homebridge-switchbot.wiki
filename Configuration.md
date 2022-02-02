@@ -20,19 +20,24 @@
     * `hide_device`: this is used to hide devices from the Home App (HomeKit)
       * this is the name of the device
     * `configDeviceType`: this is used only for Plugin Config UI
+    * `offline`: allows you to display unit is off when offline.
     * `refreshRate`: this is the refreshRate used for this specific device based of deviceId
     * `logging`: this is the logging used for this specific device based of deviceId
     * `ble`: this is used for BLE Connection
       * if doing Bluetooth Low Enegery (BLE) only, then this will be used and required to enable BLE Connection
+    * `scanDuration`: BLE Scan Duration (Default is 1 Second).
     * `bot`: Object that holds Bot device config options
         * `mode`: either `press` or `switch` this sets the Mode to Send to OpenAPI/BLE that Bot is using
         * `deviceType`: either `outlet` or `switch` this always you to change how you want the device to be displayed in the Home App (HomeKit)
+        * `allowPush`: If set to true, this will allow commands to be sent even if device state is already in state that is being pushed
+        * `doublePress`: allows you to simulate multiple presses
+        * `maxRetry`: number of retries for BLE
     * `curtain`: Object that holds Curtain device config options
         * `disable_group`: will disable the automatic grouping of curtains
         * `hide_lightsensor`: allows you to hide the light sensor service from displaying in the Home App (HomeKit)
         * `set_minlux`: sets the min lux value which would match up with `dim`/`level 1`
         * `set_maxlux`: sets the min lux value which would match up with `bright`/`level 10`
-        * `refreshRate`: sets the curtain refreshRate on how quick the changes are refreshed on.
+        * `updateRate`: sets the number of seconds before refreshing Curtain status while updating slide progress
         * `set_minStep`: allows you to set the minSteps that you can set. So if set to 20, the curtain can be set to 0, 20, 40, 60, 80, or 100.
         * `set_min`: sets the level of what the plugin will look at to set the curtain to closed.
         * `set_max`: sets the level of what the plugin will look at to set the curtain to open.
@@ -41,7 +46,15 @@
         * `hide_humidity`: allows you to hide the humidity sensor service from displaying in the Home App (HomeKit)
     * `contact`: Object that holds Contact device config options
         * `hide_lightsensor`: allows you to hide the light sensor service from displaying in the Home App (HomeKit)
+        * `set_minlux`: sets the min lux value which would match up with `dim`/`level 1`
+        * `set_maxlux`: sets the min lux value which would match up with `bright`/`level 10`
         * `hide_motionsensor`: allows you to hide the motion sensor service from displaying in the Home App (HomeKit)
+    * `motion`: Object that holds Motion device config options
+        * `hide_lightsensor`: allows you to hide the light sensor service from displaying in the Home App (HomeKit)
+        * `set_minlux`: sets the min lux value which would match up with `dim`/`level 1`
+        * `set_maxlux`: sets the min lux value which would match up with `bright`/`level 10`
+    * `lock`: Object that holds Lock device config options
+        * `hide_contactsensor`: allows you to hide the Contact sensor service from displaying in the Home App (HomeKit)
     * `colorbulb`: Object that holds ColorBulb device config options
         * `set_minStep`: allows you to set the minSteps that you can set. So if set to 20, the ColorBulb's brightness levels can be set to 0, 20, 40, 60, 80, or 100.
         * `adaptiveLightingShift`: The mired for each Adaptive Lighting update will be increased by this value, making the light appear warmer. Set to -1 to remove Adaptive Lighting feature. Must be -1 or more.
@@ -59,10 +72,13 @@
     * `logging`: this is the logging used for this specific device based of deviceId
     * `irair`: Object that holds Bot device config options
         * `hide_automode`: allows you to hide the Auto Mode on Air Conditioner (IR) from displaying in the Home App (HomeKit)
+        * `pushOn`: allows you to push `On` Changes
     * `irfan`: Object that holds Bot device config options
         * `rotation_speed`: enables Rotation Speed on the Air Fan (IR)
         * `swing_mode`: enables Swing Mode on the Air Fan (IR)
         * `set_minStep`: allows you to set the minSteps that you can set. So if set to 20, the rotation speed levels can be set to 0, 20, 40, 60, 80, or 100.
+        * `set_min`: sets the min value for rotation speed.
+        * `set_max`: sets the max value for rotation speed.
     * `irtv`: Object that holds TV (IR) device config options
         * `disable_power`: allows you to disable sending the the 'On' or 'Off' command to the TV
     * `other`: Object that holds Others (IR) device config options
@@ -71,7 +87,7 @@
         * `commandOff`: the command that is sent for powering 'Off' (Required for Other)
 
 ### Sample Configuration
-```
+```json
 {
     "name": "SwitchBot",
     "credentials": {
@@ -88,8 +104,13 @@
                 "ble": true,
                 "bot": {
                     "mode": "press",
-                    "deviceType": "outlet"
-                }
+                    "deviceType": "outlet",
+                    "allowPush": true,
+                    "doublePress": 2,
+                    "maxRetry": 5
+                },
+                "refreshRate": 5,
+                "logging": "standard"
             },
             {
                 "deviceId": "AB123C4DE56F",
@@ -110,7 +131,9 @@
                     "set_minStep": 20,
                     "set_min": 5,
                     "set_max": 95
-                }
+                },
+                "refreshRate": 120,
+                "logging": "none"
             },
             {
                 "deviceId": "AB123C4DE56F",
@@ -122,7 +145,9 @@
                 "meter": {
                     "hide_temperature": true,
                     "hide_humidity": true
-                }
+                },
+                "refreshRate": 5,
+                "logging": "debug"
             },
             {
                 "deviceId": "AB123C4DE56F",
@@ -133,15 +158,42 @@
                 "configDeviceType": "Contact Sensor",
                 "contact": {
                     "hide_lightsensor": true,
+                    "set_minlux": 1,
+                    "set_maxlux": 6001,
                     "hide_motionsensor": true
-                }
+                },
+                "refreshRate": 5,
+                "logging": "standard"
+            },
+            {
+                "deviceId": "AB123C4DE56F",
+                "configDeviceType": "Contact Sensor",
+                "motion": {
+                    "hide_lightsensor": true,
+                    "set_minlux": 1,
+                    "set_maxlux": 6001
+                },
+                "refreshRate": 5,
+                "logging": "none"
+            },
+            {
+                "deviceId": "AB123C4DE56F",
+                "configDeviceType": "Contact Sensor",
+                "lock": {
+                    "hide_contactsensor": true
+                },
+                "refreshRate": 5,
+                "logging": "debug"
             },
             {
                 "deviceId": "AB123C4DE56F",
                 "configDeviceType": "Color Bulb",
                 "colorbulb": {
+                    "adaptiveLightingShift": 10,
                     "set_minStep": 20
-                }
+                },
+                "refreshRate": 5,
+                "logging": "standard"
             },
             {
                 "deviceId": "AB123C4DE56F",
@@ -149,11 +201,15 @@
                 "humidifier": {
                     "hide_temperature": true,
                     "set_minStep": 20
-                }
+                },
+                "refreshRate": 5,
+                "logging": "none"
             },
             {
                 "deviceId": "AB123C4DE56F",
-                "configDeviceType": "Smart Fan"
+                "configDeviceType": "Smart Fan",
+                "refreshRate": 5,
+                "logging": "standard"
             }
         ],
         "irdevices": [
@@ -165,36 +221,45 @@
                 "deviceId": "AB123C4DE56F",
                 "configRemoteType": "Air Conditioner",
                 "irair": {
-                    "hide_automode": true
-                }
+                    "hide_automode": true,
+                    "pushOn": true
+                },
+                "logging": "none"
             },
             {
                 "deviceId": "AB123C4DE56F",
                 "configRemoteType": "TV",
                 "irtv": {
                     "disable_power": true
-                }
+                },
+                "logging": "debug"
             },
             {
                 "deviceId": "AB123C4DE56F",
                 "configRemoteType": "DIY Fan",
                 "irfan": {
                     "swing_mode": true,
-                    "rotation_speed": true
-                }
+                    "rotation_speed": true,
+                    "set_minStep": 10,
+                    "set_min": 0,
+                    "set_max": 100
+                },
+                "logging": "standard"
             },
             {
                 "deviceId": "AB123C4DE56F",
                 "configRemoteType": "Others",
                 "other": {
                     "deviceType": "Fan",
-                    "commandOn": "On"
-                }
+                    "commandOn": "On",
+                    "commandOff": "Off"
+                },
+                "logging": "none"
             }
         ],
         "refreshRate": 30,
         "pushRate": 2,
-        "debug": "device"
+        "logging": "device"
     },
     "platform": "SwitchBot"
 }
