@@ -5,7 +5,7 @@ There is no need to uninstall your current version of the plugin for any of thes
 The current versions of the plugin are:
 
 #### Latest
-##### [![npm version](https://badgen.net/npm/v/@switchbot/homebridge-switchbot)](https://www.npmjs.com/package/@switchbot/homebridge-switchbot) [![Latest](https://github.com/OpenWonderLabs/homebridge-switchbot/actions/workflows/nodejs.yml/badge.svg?branch=latest)](https://github.com/OpenWonderLabs/homebridge-switchbot/actions/workflows/nodejs.yml)
+##### [![npm version](https://badgen.net/npm/v/@switchbot/homebridge-switchbot)](https://www.npmjs.com/package/@switchbot/homebridge-switchbot) [![Node Build](https://github.com/OpenWonderLabs/homebridge-switchbot/actions/workflows/build.yml/badge.svg)](https://github.com/OpenWonderLabs/homebridge-switchbot/actions/workflows/build.yml)
 #### Beta
 ##### [![npm version](https://badgen.net/npm/v/@switchbot/homebridge-switchbot/beta)](https://www.npmjs.com/package/@switchbot/homebridge-switchbot) [![Node-CI Beta](https://github.com/OpenWonderLabs/homebridge-switchbot/actions/workflows/beta-release.yml/badge.svg)](https://github.com/OpenWonderLabs/homebridge-switchbot/actions/workflows/beta-release.yml)
 
