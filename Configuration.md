@@ -5,8 +5,9 @@
 ### Breakdown of each Config option:
 `Name`: defaults `SwitchBot`, what will show up in the log to identify the plugin, and is not an option in the Plugin Config UI
 
-`credentials`: object that holds `openToken`
-* `openToken`: input your `openToken` you get from the SwitchBot App.
+`credentials`: object that holds `token` & `secret`
+* `token`: input your `token` you get from the SwitchBot App, under developer options.
+* `secret`: input your `secret` you get from the SwitchBot App, under developer options.
 
 `options`: object that holds all optional settings
 * `logging`: this is the logging used for the whole plugin, this will be used for every device unless a specific device override is made.
