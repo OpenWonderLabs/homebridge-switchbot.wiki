@@ -1,1 +1,1 @@
-No Known Issues Currently.
+* [Bluetooth-Issues](https://github.com/OpenWonderLabs/homebridge-switchbot/wiki/Bluetooth-Issues)
