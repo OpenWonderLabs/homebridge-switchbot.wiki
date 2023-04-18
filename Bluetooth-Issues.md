@@ -27,3 +27,23 @@ volumes:
 9. Reboot time -> `sudo reboot`
 10. Use the Homebridge UI to update the Switchbot plugin and afterwards use ssh to restart the server again.
 11. Done
+
+
+# Helpful comments to resolve BLE Issues From Issue #713
+## First
+* @pmcdowall A workaround I found is by Installing Bluetooth tools in DSM [as referred to here.](https://github.com/oznu/homebridge-syno-spk/wiki/DSM-7:-Enable-Compiling-Of-Native-Modules)
+
+## Second
+* SSH into my Synology NAS and then;
+```
+sudo hb-shell
+cd /volume1/homebridge/
+npm i @abandonware/bluetooth-hci-socket
+npm i @abandonware/noble
+```
+Exit the shell, return to Homebridge UI and update Switchbot. Successfully completes update to 2.5.3.
+
+## Third
+* In case anyone else is running into this issue and the fixes above didn't work for them, [reinstalling Entware](https://github.com/Entware/Entware/wiki/Install-on-Synology-NAS) and the [native BLE build dependencies](https://github.com/oznu/homebridge-syno-spk/wiki/DSM-7:-Enable-Compiling-Of-Native-Modules) did the trick for me.
+
+* It seems that sometime between my initial installation of the plugin and the most recent updates, something broke in my Entware environment that made the bluetooth-hci + noble builds fail. 
